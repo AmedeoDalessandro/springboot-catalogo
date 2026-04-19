@@ -6,10 +6,9 @@ services:
       MYSQL_DATABASE: catalogo_db
       MYSQL_ROOT_PASSWORD: root
     ports:
-      
-"3306:3306" 
-  networks:
-app-network
+      - "3306:3306"
+    networks:
+      - app-network
 
 networks:
   app-network:
