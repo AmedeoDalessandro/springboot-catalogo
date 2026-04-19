@@ -86,4 +86,22 @@ public class PaperellaController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
         }
     }
+
+    @GetMapping("paperella/delete/{id}")
+    public ModelAndView deletePaperella(@PathVariable("id") UUID id, RedirectAttributes attr) {
+        try {
+            paperellaService.deletePaperella(id);
+            attr.addFlashAttribute("deletePaperella", "Paperella eliminato con successo!");
+            return new ModelAndView("redirect:/");
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+        }
+    }
+
+    @GetMapping("paperella/deleteAll")
+    public ModelAndView deleteAllPaperella(RedirectAttributes attr) {
+        paperellaService.deletePaperellaAll();
+        attr.addFlashAttribute("deleteAll", "Tutti i paperella sono stati eliminati con successo!");
+        return new ModelAndView("redirect:/");
+    }
 }
