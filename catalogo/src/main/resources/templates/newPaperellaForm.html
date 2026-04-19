@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aggiungi Paperella</title>
+    <link rel="stylesheet" href="/css/form.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1>📝 Aggiungi nuova Paperella</h1>
+        
+        <form method="post" action="/new" th:object="${paperellaform}">
+            <div th:classappend="${#fields.hasErrors('nome') ? 'has-error' : ''}" class="form-group">
+                <label for="nome">Nome/Titolo</label>
+                <input 
+                    type="text" 
+                    id="nome" 
+                    name="nome" 
+                    th:value="*{nome}"
+                    placeholder="Es. Paperella Reale"
+                    maxlength="50"
+                    required>
+                <div class="error-message" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+                <div class="help-text">Massimo 50 caratteri</div>
+            </div>
+            
+            <div th:classappend="${#fields.hasErrors('produttore') ? 'has-error' : ''}" class="form-group">
+                <label for="produttore">Produttore/Autore</label>
+                <input 
+                    type="text" 
+                    id="produttore" 
+                    name="produttore" 
+                    th:value="*{produttore}"
+                    placeholder="Es. Disney"
+                    maxlength="50"
+                    required>
+                <div class="error-message" th:if="${#fields.hasErrors('produttore')}" th:errors="*{produttore}"></div>
+                <div class="help-text">Massimo 50 caratteri</div>
+            </div>
+            
+            <div th:classappend="${#fields.hasErrors('categoria') ? 'has-error' : ''}" class="form-group">
+                <label for="categoria">Categoria</label>
+                <select id="categoria" name="categoria" th:field="*{categoria}" required>
+                    <option value="">-- Seleziona una categoria --</option>
+                    <option value="Classiche">🦆 Classiche</option>
+                    <option value="Esotiche">🦜 Esotiche</option>
+                    <option value="Natalizie">🎄 Natalizie</option>
+                    <option value="Brandizzate">⭐ Brandizzate</option>
+                </select>
+                <div class="error-message" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></div>
+            </div>
+            
+            <div th:classappend="${#fields.hasErrors('anno') ? 'has-error' : ''}" class="form-group">
+                <label for="anno">Anno</label>
+                <input 
+                    type="number" 
+                    id="anno" 
+                    name="anno" 
+                    th:value="*{anno}"
+                    placeholder="Es. 2023"
+                    min="1888"
+                    max="2100"
+                    required>
+                <div class="error-message" th:if="${#fields.hasErrors('anno')}" th:errors="*{anno}"></div>
+                <div class="help-text">Tra 1888 e 2100</div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">✅ Salva Paperella</button>
+                <a href="/" class="btn-cancel">❌ Annulla</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
