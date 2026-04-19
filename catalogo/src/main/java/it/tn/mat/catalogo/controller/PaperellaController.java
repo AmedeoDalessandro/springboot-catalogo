@@ -29,10 +29,29 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class PaperellaController {
     @Autowired
     private PaperellaService paperellaService;
+    
+    @ModelAttribute("categorie")
+    public Categoria[] categorie() {
+        return Categoria.values();
+    }
 
     @GetMapping
-    public ModelAndView Lista() {
-        return new ModelAndView("ListaPaperelle").addObject("paperelle", paperellaService.getAllPaperelle());
+    public ModelAndView Lista(@RequestParam(value = "search", required = false, defaultValue = "") String search) {
+        var paperelle = search.isEmpty() 
+            ? paperellaService.getAllPaperelle()
+            : paperellaService.searchByNome(search);
+        return new ModelAndView("ListaPaperelle")
+            .addObject("paperelle", paperelle)
+            .addObject("search", search);
+    }
+
+    @GetMapping("paperella/{id}")
+    public ModelAndView detailvistaPaperella(@PathVariable("id") UUID id) {
+        Paperella paperella = paperellaService.getPaperellaById(id);
+        if (paperella == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Paperella non trovata");
+        }
+        return new ModelAndView("paperella-detail").addObject("paperella", paperella);
     }
 
     @GetMapping("/new")
@@ -43,7 +62,7 @@ public class PaperellaController {
     @PostMapping("/new")
     public ModelAndView newPaperella(@ModelAttribute @Valid PaperellaForm paperellaForm, BindingResult br, RedirectAttributes attr) {
         if (br.hasErrors()) {
-            return new ModelAndView("paperella-form").addObject("paperellaForm", paperellaForm);
+            return new ModelAndView("newPaperellaForm").addObject("paperellaform", paperellaForm);
         }
         Paperella p = paperellaService.createPaperella(paperellaForm);
         attr.addFlashAttribute("newPaperella", "Paperella aggiunta con successo!");

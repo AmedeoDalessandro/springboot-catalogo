@@ -18,6 +18,12 @@ public class PaperellaService {
         return paperellaRepository.findAll();
     }
 
+    public List<Paperella> searchByNome(String searchTerm) {
+        return paperellaRepository.findAll().stream()
+            .filter(p -> p.getNome().toLowerCase().contains(searchTerm.toLowerCase()))
+            .toList();
+    }
+
     public Paperella getPaperellaById(UUID id) {
         return paperellaRepository.findById(id).orElse(null);
     }
@@ -26,7 +32,7 @@ public class PaperellaService {
         Paperella paperella = new Paperella();
         paperella.setNome(paperellaform.getNome());
         paperella.setProduttore(paperellaform.getProduttore());
-        paperella.setCategoria(paperellaform.getCategoria());
+        paperella.setCategoria(paperellaform.getCategoria().toString());
         paperella.setAnno(paperellaform.getAnno());
         return paperellaRepository.save(paperella);
     }
@@ -36,7 +42,7 @@ public class PaperellaService {
         if (paperella != null) {
             paperella.setNome(paperellaform.getNome());
             paperella.setProduttore(paperellaform.getProduttore());
-            paperella.setCategoria(paperellaform.getCategoria());
+            paperella.setCategoria(paperellaform.getCategoria().toString());
             paperella.setAnno(paperellaform.getAnno());
             return paperellaRepository.save(paperella);
         }
