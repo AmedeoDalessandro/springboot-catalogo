@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dettagli Paperella</title>
+    <link rel="stylesheet" href="/css/paperella-detail.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Dettagli Paperella</h1>
+        
+        <div id="successAlert" class="success-message show" th:if="${newPaperella}">
+            <strong>✅ Successo!</strong> <span th:text="${newPaperella}"></span>
+        </div>
+        
+        <div id="updateAlert" class="success-message show" th:if="${updatePaperella}">
+            <strong>✅ Successo!</strong> <span th:text="${updatePaperella}"></span>
+        </div>
+        
+        <div class="details">
+            <div class="detail-row">
+                <div class="detail-label">Codice:</div>
+                <div class="detail-value">
+                    <span class="code-display" th:text="${paperella.id}"></span>
+                </div>
+            </div>
+            
+            <div class="detail-row">
+                <div class="detail-label">Nome:</div>
+                <div class="detail-value" th:text="${paperella.nome}"></div>
+            </div>
+            
+            <div class="detail-row">
+                <div class="detail-label">Produttore:</div>
+                <div class="detail-value" th:text="${paperella.produttore}"></div>
+            </div>
+            
+            <div class="detail-row">
+                <div class="detail-label">Categoria:</div>
+                <div class="detail-value" th:text="${paperella.categoria}"></div>
+            </div>
+            
+            <div class="detail-row">
+                <div class="detail-label">Anno:</div>
+                <div class="detail-value" th:text="${paperella.anno}"></div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="/" class="btn-back">⬅️ Torna al Catalogo</a>
+            <a th:href="@{/paperella/edit/{id}(id=${paperella.id})}" class="btn-edit">✏️ Modifica</a>
+            <button class="btn-delete" onclick="confirmDelete();">🗑️ Elimina</button>
+        </div>
+    </div>
+    
+    <script>
+        // Mostra l'alert per 4 secondi
+        window.addEventListener('load', function() {
+            const alerts = document.querySelectorAll('.success-message.show');
+            alerts.forEach(alert => {
+                setTimeout(function() {
+                    alert.classList.remove('show');
+                }, 4000);
+            });
+        });
+        
+        function confirmDelete() {
+            if (confirm('Sei sicuro di voler eliminare questa paperella?')) {
+                const id = document.querySelector('.code-display').textContent.trim();
+                window.location.href = '/paperella/delete/' + id;
+            }
+        }
+    </script>
+</body>
+</html>
