@@ -23,7 +23,7 @@ public class PaperellaForm {
     private String produttore;
 
     @NotNull
-    private String categoria;
+    private Categoria categoria;
 
     @Min(1888)
     @Max(2100)
