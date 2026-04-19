@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo Paperelle</title>
+    <link rel="stylesheet" href="/css/lista-paperelle.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Catalogo Paperelle</h1>
+        
+        <div class="alerts">
+            <div id="successAlert" class="alert alert-success" th:if="${newPaperella}">
+                <span th:text="${newPaperella}"></span>
+            </div>
+            <div id="updateAlert" class="alert alert-success" th:if="${updatePaperella}">
+                <span th:text="${updatePaperella}"></span>
+            </div>
+            <div id="deleteAlert" class="alert alert-success" th:if="${deletePaperella}">
+                <span th:text="${deletePaperella}"></span>
+            </div>
+            <div id="deleteAllAlert" class="alert alert-success" th:if="${deleteAll}">
+                <span th:text="${deleteAll}"></span>
+            </div>
+        </div>
+        
+        <form class="search-form" method="get" action="/">
+            <input type="text" name="search" placeholder="Cerca per nome..." th:value="${search}">
+            <button type="submit">Cerca</button>
+            <th:block th:if="${!search.isEmpty()}">
+                <button type="button" onclick="window.location.href='/';">Resetta</button>
+            </th:block>
+        </form>
+        
+        <div class="actions">
+            <a href="/new" class="btn btn-primary">➕ Aggiungi nuovo elemento</a>
+            <button class="btn btn-danger" onclick="confirmDeleteAll();">🗑️ Svuota catalogo</button>
+        </div>
+        
+        <div th:if="${paperelle.isEmpty()}">
+            <div class="empty-message">
+                <h2>Il catalogo è vuoto</h2>
+                <p>Nessuna paperella nel catalogo. <a href="/new">Aggiungine una!</a></p>
+            </div>
+        </div>
+        
+        <div th:unless="${paperelle.isEmpty()}">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Codice</th>
+                        <th>Nome</th>
+                        <th>Produttore</th>
+                        <th>Categoria</th>
+                        <th>Anno</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="paperella : ${paperelle}">
+                        <td>
+                            <a th:href="@{/paperella/{id}(id=${paperella.id})}" class="code-link" th:text="${paperella.id}"></a>
+                        </td>
+                        <td th:text="${paperella.nome}"></td>
+                        <td th:text="${paperella.produttore}"></td>
+                        <td th:text="${paperella.categoria}"></td>
+                        <td th:text="${paperella.anno}"></td>
+                        <td>
+                            <a th:href="@{/paperella/edit/{id}(id=${paperella.id})}" class="btn-sm-edit">✏️ Modifica</a>
+                            <button class="btn-sm-delete" onclick="confirmDelete(this);" th:data-id="${paperella.id}">🗑️ Elimina</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script>
+        // Mostra gli alert per 4 secondi
+        document.addEventListener('DOMContentLoaded', function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                if (alert.textContent.trim() !== '') {
+                    alert.classList.add('show');
+                    setTimeout(function() {
+                        alert.classList.remove('show');
+                    }, 4000);
+                }
+            });
+        });
+        
+        function confirmDelete(button) {
+            if (confirm('Sei sicuro di voler eliminare questa paperella?')) {
+                const id = button.getAttribute('data-id');
+                window.location.href = '/paperella/delete/' + id;
+            }
+        }
+        
+        function confirmDeleteAll() {
+            if (confirm('Sei sicuro di voler svuotare completamente il catalogo? Questa azione non può essere annullata.')) {
+                window.location.href = '/paperella/deleteAll';
+            }
+        }
+    </script>
+</body>
+</html>
